@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Patricia — Dari Dustin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+:root {
+  --rose: #e25555;
+  --rose-light: #ff8a8a;
+  --rose-dark: #b83a3a;
+  --bg: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-card: #161616;
+  --text: #f0f0f0;
+  --text-dim: #a0a0a0;
+  --text-muted: #666666;
+  --border: rgba(255,255,255,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  overflow-x: hidden; line-height: 1.7;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; text-align: center; padding: 40px 20px;
+}
+.hero-bg {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-bg .particle {
+  position: absolute; opacity: 0.15; animation: drift linear infinite;
+}
+@keyframes drift {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+.hero-heart {
+  width: 100px; height: 100px; margin-bottom: 24px;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(226,85,85,0.35));
+  cursor: pointer; transition: transform 0.3s;
+}
+.hero-heart:hover { transform: scale(1.08); }
+.hero-heart:active { transform: scale(0.95); }
+.hero-heart svg { fill: var(--rose); }
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600; letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 0%, var(--rose-light) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 8px;
+}
+
+.hero .subtitle {
+  font-size: 1.1rem; color: var(--text-dim); font-weight: 300;
+  margin-bottom: 32px; letter-spacing: 1px;
+}
+
+.hero-timer {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+}
+.timer-item {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 24px; min-width: 90px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.timer-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(226,85,85,0.12);
+}
+.timer-item .num {
+  font-size: 2.2rem; font-weight: 700; color: var(--rose-light);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.timer-item .lbl {
+  font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;
+  text-transform: lowercase; letter-spacing: 0.5px;
+}
+
+.scroll-hint {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  animation: bounce 2s infinite; opacity: 0.5;
+}
+@keyframes bounce {
+  0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* ========== SECTIONS ========== */
+section { padding: 100px 20px; max-width: 800px; margin: 0 auto; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center; margin-bottom: 16px;
+  background: linear-gradient(90deg, #fff, var(--rose-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.section-sub {
+  text-align: center; color: var(--text-muted); font-size: 0.95rem;
+  margin-bottom: 56px;
+}
+
+/* ========== LOVE LETTER ========== */
+.letter {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 48px 40px;
+  position: relative; overflow: hidden;
+}
+.letter::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
+}
+.letter p {
+  color: var(--text-dim); font-size: 1.05rem; margin-bottom: 20px;
+  text-align: justify;
+}
+.letter .signature {
+  text-align: right; margin-top: 32px; font-style: italic;
+  color: var(--rose-light); font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+}
+
+/* ========== TIMELINE ========== */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--rose), transparent);
+}
+.timeline-item {
+  position: relative; margin-bottom: 40px; opacity: 0;
+  transform: translateX(-20px);
+  animation: fadeInSlide 0.8s ease forwards;
+}
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.3s; }
+.timeline-item:nth-child(3) { animation-delay: 0.5s; }
+.timeline-item:nth-child(4) { animation-delay: 0.7s; }
+.timeline-item:nth-child(5) { animation-delay: 0.9s; }
+
+@keyframes fadeInSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.timeline-dot {
+  position: absolute; left: -34px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--rose); border: 3px solid var(--bg);
+  box-shadow: 0 0 12px rgba(226,85,85,0.4);
+}
+.timeline-date {
+  font-size: 0.8rem; color: var(--rose-light); font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+}
+.timeline-title {
+  font-size: 1.2rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
+}
+.timeline-desc {
+  color: var(--text-dim); font-size: 0.95rem; line-height: 1.7;
+}
+
+/* ========== REASONS GRID ========== */
+.reasons-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.reason-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 24px;
+  transition: all 0.35s ease; cursor: default;
+}
+.reason-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(226,85,85,0.3);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.reason-num {
+  font-size: 2rem; font-weight: 700; color: var(--rose);
+  opacity: 0.4; line-height: 1; margin-bottom: 12px;
+}
+.reason-text {
+  font-size: 0.95rem; color: var(--text-dim); line-height: 1.6;
+}
+
+/* ========== PROMISES ========== */
+.promises {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.promise-row {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 24px;
+  transition: all 0.3s;
+}
+.promise-row:hover { border-color: rgba(226,85,85,0.25); }
+.promise-check {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--rose); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+.promise-check svg { width: 14px; height: 14px; fill: var(--rose); }
+.promise-text { color: var(--text-dim); font-size: 0.95rem; }
+
+/* ========== QUOTE CAROUSEL ========== */
+.quote-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 48px 40px; text-align: center;
+  position: relative; min-height: 180px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.quote-icon {
+  font-family: 'Playfair Display', serif; font-size: 4rem;
+  color: var(--rose); opacity: 0.2; line-height: 1;
+  position: absolute; top: 20px; left: 30px;
+}
+.quote-text {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem;
+  font-style: italic; color: var(--text); line-height: 1.6;
+  max-width: 600px; transition: opacity 0.5s;
+}
+.quote-nav {
+  display: flex; justify-content: center; gap: 8px; margin-top: 24px;
+}
+.quote-dot {
+  width: 8px; height: 8px; border-radius: 50%; border: none;
+  background: var(--border); cursor: pointer; transition: 0.3s;
+}
+.quote-dot.active { background: var(--rose); width: 24px; border-radius: 4px; }
+
+/* ========== MUSIC SECTION ========== */
+.music-section {
+  padding: 80px 20px; text-align: center;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 50%, var(--bg) 100%);
+}
+.music-section h2 {
+  font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 8px;
+}
+.music-section .music-sub {
+  color: var(--text-muted); margin-bottom: 32px; font-size: 0.95rem;
+}
+.music-card {
+  max-width: 480px; margin: 0 auto;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  transition: all 0.3s;
+}
+.music-card:hover {
+  border-color: rgba(226,85,85,0.2);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+.music-cover {
+  width: 120px; height: 120px; margin: 0 auto 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.music-cover::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(226,85,85,0.15), transparent 70%);
+}
+.music-cover svg {
+  width: 48px; height: 48px; fill: var(--rose); opacity: 0.8;
+  position: relative; z-index: 1;
+}
+.music-title {
+  font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 4px;
+}
+.music-artist {
+  font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;
+}
+.play-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 32px; border-radius: 50px;
+  border: 1px solid rgba(226,85,85,0.4);
+  background: rgba(226,85,85,0.12); color: var(--rose-light);
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: all 0.3s; margin-bottom: 16px;
+}
+.play-btn:hover {
+  background: rgba(226,85,85,0.22);
+  box-shadow: 0 4px 24px rgba(226,85,85,0.2);
+  transform: translateY(-2px);
+}
+.play-btn:active { transform: translateY(0); }
+.play-btn.playing {
+  background: rgba(226,85,85,0.25);
+  border-color: var(--rose);
+}
+.music-wave {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: 3px; height: 24px; margin-top: 8px; opacity: 0;
+  transition: opacity 0.5s;
+}
+.music-wave.visible { opacity: 1; }
+.music-wave span {
+  width: 3px; background: var(--rose);
+  border-radius: 2px; animation: wave 1s ease-in-out infinite;
+}
+.music-wave span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.music-wave span:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+.music-wave span:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+.music-wave span:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+.music-wave span:nth-child(5) { height: 10px; animation-delay: 0.15s; }
+@keyframes wave {
+  0%,100% { transform: scaleY(0.6); }
+  50% { transform: scaleY(1); }
+}
+
+/* ========== INTERACTIVE HEARTS ========== */
+.heart-shower {
+  text-align: center; padding: 80px 20px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 100%);
+}
+.heart-shower h2 {
+  font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 8px;
+}
+.heart-shower p { color: var(--text-muted); margin-bottom: 32px; }
+.big-heart-btn {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 2px solid rgba(226,85,85,0.3); background: rgba(226,85,85,0.08);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s; position: relative;
+}
+.big-heart-btn:hover {
+  background: rgba(226,85,85,0.18);
+  box-shadow: 0 0 60px rgba(226,85,85,0.25);
+  transform: scale(1.05);
+}
+.big-heart-btn:active { transform: scale(0.95); }
+.big-heart-btn svg { fill: var(--rose); width: 48px; height: 48px; }
+.heart-count {
+  margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);
+}
+.heart-count span { color: var(--rose-light); font-weight: 600; }
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center; padding: 60px 20px 40px;
+  border-top: 1px solid var(--border);
+}
+.footer .final-heart {
+  width: 40px; height: 40px; margin: 0 auto 20px;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+.footer .final-heart svg { fill: var(--rose); }
+.footer p { color: var(--text-muted); font-size: 0.9rem; }
+.footer .names-footer {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--text); margin: 12px 0;
+}
+
+/* ========== FLOATING HEARTS ========== */
+.floating-heart {
+  position: fixed; pointer-events: none; z-index: 9999;
+  animation: floatHeart 2.5s ease-out forwards;
+}
+@keyframes floatHeart {
+  0% { opacity: 1; transform: translateY(0) scale(0.3) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-200px) scale(1.2) rotate(25deg); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  .timer-item { padding: 14px 16px; min-width: 70px; }
+  .timer-item .num { font-size: 1.6rem; }
+  .letter { padding: 32px 24px; }
+  section { padding: 60px 16px; }
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+
+  <div class="hero-heart" onclick="spawnHearts(event)">
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  </div>
+
+  <h1>Untuk Patricia</h1>
+  <p class="subtitle">Dari Dustin, dengan seluruh hatiku</p>
+
+  <div class="hero-timer">
+    <div class="timer-item"><div class="num" id="d">0</div><div class="lbl">hari</div></div>
+    <div class="timer-item"><div class="num" id="h">0</div><div class="lbl">jam</div></div>
+    <div class="timer-item"><div class="num" id="m">0</div><div class="lbl">menit</div></div>
+    <div class="timer-item"><div class="num" id="s">0</div><div class="lbl">detik</div></div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="reveal">
+  <h2 class="section-title">Surat Cinta</h2>
+  <p class="section-sub">Beberapa kata yang tak pernah cukup untuk menggambarkan perasaanku</p>
+
+  <div class="letter">
+    <p>Sayangku Patricia,</p>
+    <p>Aku masih ingat betul momen itu. 18 Agustus 2026, jam lima sore. Waktu di mana segalanya berubah. Waktu di mana aku, Dustin, akhirnya berani mengatakan yang selama ini kupendam — bahwa aku mencintaimu.</p>
+    <p>Sejak hari itu, setiap detik yang kulalui terasa lebih bermakna. Bangun tidur jadi lebih bersemangat karena aku tahu ada kamu. Malam hari jadi lebih tenang karena aku tahu kamu ada di sana. Kamu bukan sekadar pacar bagiku, Patricia. Kamu adalah rumahku.</p>
+    <p>Aku tahu perjalanan kita masih panjang. Aku tahu akan ada hari-hari sulit, ada pertengkaran kecil, ada momen di mana kita mungkin saling diam. Tapi aku janji — aku akan selalu memilihmu. Setiap hari. Setiap waktu. Tanpa ragu.</p>
+    <p>Terima kasih sudah menerima aku apa adanya. Terima kasih sudah membuatku merasa dicintai dengan tulus. Aku berjanji akan terus berusaha menjadi pria yang pantas untukmu.</p>
+    <p class="signature">Dustin, yang selalu mencintaimu</p>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="reveal">
+  <h2 class="section-title">Cerita Kita</h2>
+  <p class="section-sub">Setiap momen bersamamu adalah babak favoritku</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Sebelum 18 Agustus 2026</div>
+      <div class="timeline-title">Pertemuan Takdir</div>
+      <div class="timeline-desc">Entah bagaimana caranya, semesta mempertemukan kita. Mungkin lewat tatapan, lewat percakapan, atau lewat hal-hal kecil yang kita sama-sama sukai. Yang jelas, aku bersyukur kita pernah bertemu.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">18 Agustus 2026</div>
+      <div class="timeline-title">Jam 17.00 — Awal Segalanya</div>
+      <div class="timeline-desc">Sore itu, langit menjadi saksi bisu. Aku menyatakan cinta. Dan kamu — dengan senyum manismu — bilang ya. Detik itu, dunia berhenti sejenak. Lalu berputar lagi, lebih indah.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Hari Pertama Bersama</div>
+      <div class="timeline-title">Senyum yang Tak Bisa Kulupakan</div>
+      <div class="timeline-desc">Hari pertama jadi pasangan. Segalanya terasa baru, terasa hangat, terasa seperti akhirnya aku menemukan tempatku. Setiap chat darimu adalah hadiah. Setiap panggilan adalah dunia tersendiri.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Hari Ini & Selamanya</div>
+      <div class="timeline-title">Masih Jatuh Cinta, Setiap Hari</div>
+      <div class="timeline-desc">Setiap pagi aku bangun dan berpikir, "Aku punya Patricia." Itu sudah cukup untuk membuat hariku sempurna. Aku tak sabar melihat apa yang akan kita bangun bersama — mimpi, kenangan, dan masa depan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="reveal">
+  <h2 class="section-title">Kenapa Aku Mencintaimu</h2>
+  <p class="section-sub">Sebenarnya ada ribuan alasan, tapi ini beberapa yang paling kusukai</p>
+
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="reason-num">01</div>
+      <div class="reason-text">Kamu membuatku merasa dihargai, bahkan di hari-hari terburukku.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">02</div>
+      <div class="reason-text">Senyummu adalah obat terbaik untuk segala kelelahanku.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">03</div>
+      <div class="reason-text">Kamu percaya padaku, bahkan ketika aku sendiri ragu pada diriku.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">04</div>
+      <div class="reason-text">Caramu tertawa itu... aku bisa mendengarnya sepanjang hari.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">05</div>
+      <div class="reason-text">Kamu mengingat hal-hal kecil tentangku yang bahkan aku lupa.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">06</div>
+      <div class="reason-text">Denganmu, aku bisa jadi diriku sendiri tanpa takut dihakimi.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">07</div>
+      <div class="reason-text">Kamu membuat setiap hari biasa terasa seperti petualangan.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">08</div>
+      <div class="reason-text">Aku melihat masa depanku setiap kali aku menatap matamu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="reveal">
+  <h2 class="section-title">Janjiku Padamu</h2>
+  <p class="section-sub">Bukan sekadar kata-kata, tapi komitmen yang kupeluk erat</p>
+
+  <div class="promises">
+    <div class="promise-row">
+      <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="promise-text">Aku akan selalu jujur padamu, meski kebenaran itu sulit.</div>
+    </div>
+    <div class="promise-row">
+      <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="promise-text">Aku akan selalu menghargai perasaanmu, bahkan saat kita berbeda pendapat.</div>
+    </div>
+    <div class="promise-row">
+      <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="promise-text">Aku akan terus berusaha menjadi versi terbaik dari diriku, untukmu dan untuk kita.</div>
+    </div>
+    <div class="promise-row">
+      <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="promise-text">Aku akan selalu ada di sisimu — saat senang, sedih, atau bahkan saat kamu cuma butuh diam bersama.</div>
+    </div>
+    <div class="promise-row">
+      <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="promise-text">Aku akan selalu memilihmu. Setiap hari. Tanpa terkecuali.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="reveal">
+  <h2 class="section-title">Kata-Kata untukmu</h2>
+  <p class="section-sub">Pesan-pesan kecil yang selalu ingin kusampaikan</p>
+
+  <div class="quote-box">
+    <div class="quote-icon">"</div>
+    <div class="quote-text" id="quoteText">Aku tidak tahu apa yang akan terjadi besok, tapi aku tahu aku ingin menghabiskannya bersamamu.</div>
+  </div>
+  <div class="quote-nav" id="quoteNav"></div>
+</section>
+
+<!-- MUSIC SECTION -->
+<div class="music-section reveal">
+  <h2>Lagu Kita</h2>
+  <p class="music-sub">Setiap kali mendengar lagu ini, aku hanya bisa memikirkanmu</p>
+
+  <div class="music-card">
+    <div class="music-cover">
+      <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+    <div class="music-title">It's You</div>
+    <div class="music-artist">Ali Gatie</div>
+
+    <button class="play-btn" id="playBtn" onclick="toggleMusic()">
+      <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <span id="playText">Putar Lagu Kita</span>
+    </button>
+
+    <div class="music-wave" id="musicWave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div id="playerContainer" style="width:100%;margin-top:16px;border-radius:12px;overflow:hidden;display:none;">
+      <iframe id="ytPlayer" width="100%" height="200" src="" title="It's You - Ali Gatie" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px;"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE HEART SHOWER -->
+<section class="heart-shower">
+  <h2>Kirim Cinta untuk Patricia</h2>
+  <p>Ketuk hati di bawah ini sebanyak-banyaknya!</p>
+  <div class="big-heart-btn" onclick="bigSpawn(event)">
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  </div>
+  <div class="heart-count">Kamu sudah mengirim <span id="heartCount">0</span> cinta untuk Patricia</div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="final-heart">
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  </div>
+  <div class="names-footer">Dustin & Patricia</div>
+  <p>Sejak 18 Agustus 2026, jam 17.00 — dan selamanya</p>
+  <p style="margin-top:8px; font-size:0.8rem;">Dibuat dengan cinta oleh Dustin</p>
+</div>
+
+<script>
+// ========== TIMER ==========
+const start = new Date('2026-08-18T17:00:00+07:00');
+function tick() {
+  const diff = Date.now() - start;
+  document.getElementById('d').textContent = Math.floor(diff / 864e5);
+  document.getElementById('h').textContent = Math.floor((diff % 864e5) / 36e5);
+  document.getElementById('m').textContent = Math.floor((diff % 36e5) / 6e4);
+  document.getElementById('s').textContent = Math.floor((diff % 6e4) / 1e3);
+}
+setInterval(tick, 1000); tick();
+
+// ========== FLOATING PARTICLES ==========
+const heroBg = document.getElementById('heroBg');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#e25555"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = Math.random() * 10 + 's';
+  heroBg.appendChild(p);
+}
+
+// ========== QUOTE CAROUSEL ==========
+const quotes = [
+  "Aku tidak tahu apa yang akan terjadi besok, tapi aku tahu aku ingin menghabiskannya bersamamu.",
+  "Kamu adalah hal terbaik yang pernah terjadi dalam hidupku, Patricia.",
+  "Dalam kamu, aku menemukan rumah yang tak pernah kuduga akan kumiliki.",
+  "Cinta sejati bukan tentang menemukan seseorang yang sempurna, tapi menemukan seseorang yang membuatmu merasa sempurna.",
+  "Aku mencintaimu bukan karena siapa kamu, tapi karena siapa aku saat bersamamu.",
+  "Setiap kali aku melihatmu, aku jatuh cinta lagi dan lagi.",
+  "Patricia, kamu adalah mimpi yang menjadi kenyataan bagiku."
+];
+let qIdx = 0;
+const qText = document.getElementById('quoteText');
+const qNav = document.getElementById('quoteNav');
+
+quotes.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'quote-dot' + (i===0?' active':'');
+  d.onclick = () => showQuote(i);
+  qNav.appendChild(d);
+});
+
+function showQuote(i) {
+  qIdx = i;
+  qText.style.opacity = '0';
+  setTimeout(() => {
+    qText.textContent = quotes[i];
+    qText.style.opacity = '1';
+  }, 300);
+  qNav.querySelectorAll('.quote-dot').forEach((d, idx) => d.classList.toggle('active', idx===i));
+}
+setInterval(() => showQuote((qIdx + 1) % quotes.length), 6000);
+
+// ========== MUSIC PLAYER ==========
+let isPlaying = false;
+function toggleMusic() {
+  const btn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const pauseIcon = document.getElementById('pauseIcon');
+  const playText = document.getElementById('playText');
+  const wave = document.getElementById('musicWave');
+  const container = document.getElementById('playerContainer');
+  const iframe = document.getElementById('ytPlayer');
+
+  if (!isPlaying) {
+    container.style.display = 'block';
+    iframe.src = 'https://www.youtube.com/embed/8Fzdi6I5d2w?autoplay=1&loop=1&playlist=8Fzdi6I5d2w';
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'inline';
+    playText.textContent = 'Jeda Lagu';
+    btn.classList.add('playing');
+    wave.classList.add('visible');
+    isPlaying = true;
+  } else {
+    iframe.src = '';
+    container.style.display = 'none';
+    playIcon.style.display = 'inline';
+    pauseIcon.style.display = 'none';
+    playText.textContent = 'Putar Lagu Kita';
+    btn.classList.remove('playing');
+    wave.classList.remove('visible');
+    isPlaying = false;
+  }
+}
+
+// ========== FLOATING HEARTS ==========
+function spawnHearts(e) {
+  const x = e ? e.clientX : window.innerWidth / 2;
+  const y = e ? e.clientY : window.innerHeight / 2;
+  for (let i = 0; i < 8; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#e25555"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    h.style.left = (x - 40 + Math.random() * 80) + 'px';
+    h.style.top = (y - 40) + 'px';
+    h.style.animationDelay = (i * 0.1) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2600);
+  }
+}
+
+let heartCount = 0;
+function bigSpawn(e) {
+  heartCount++;
+  document.getElementById('heartCount').textContent = heartCount;
+  spawnHearts(e);
+}
+
+// ========== SCROLL REVEAL ==========
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
